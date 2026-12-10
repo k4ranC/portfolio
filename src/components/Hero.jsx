@@ -1,4 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { GALAXY_BLOG_URL } from '../links'
+
+const STAR_TINTS = ['255,255,255', '207,233,255', '255,226,192', '220,214,255']
 
 export default function Hero() {
   const canvasRef = useRef(null)
@@ -6,109 +9,96 @@ export default function Hero() {
   useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
-    canvas.width = window.innerWidth
-    canvas.height = window.innerHeight
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let w = 0
+    let h = 0
+    let stars = []
 
-    // Animated star field background
-    const stars = Array.from({ length: 200 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.2 + 0.3,
-      opacity: Math.random() * 0.7 + 0.3,
-      speed: Math.random() * 0.3 + 0.05
-    }))
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      w = canvas.clientWidth
+      h = canvas.clientHeight
+      canvas.width = w * dpr
+      canvas.height = h * dpr
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      const count = Math.round((w * h) / 5200)
+      stars = Array.from({ length: count }, () => {
+        const depth = Math.random()
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: depth * 1.3 + 0.25,
+          base: depth * 0.6 + 0.25,
+          phase: Math.random() * Math.PI * 2,
+          twinkle: Math.random() * 0.002 + 0.0006,
+          drift: depth * 0.06 + 0.01,
+          tint: STAR_TINTS[Math.floor(Math.random() * STAR_TINTS.length)],
+        }
+      })
+    }
 
     let animFrame
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      stars.forEach(star => {
+    const draw = (t = 0) => {
+      ctx.clearRect(0, 0, w, h)
+      for (const s of stars) {
+        const a = s.base * (0.65 + 0.35 * Math.sin(t * s.twinkle + s.phase))
         ctx.beginPath()
-        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(255,255,255,${star.opacity})`
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(${s.tint},${a})`
         ctx.fill()
-        star.opacity += (Math.random() - 0.5) * 0.02
-        star.opacity = Math.max(0.1, Math.min(1, star.opacity))
-      })
-      animFrame = requestAnimationFrame(draw)
+        if (!reduceMotion) {
+          s.x -= s.drift
+          if (s.x < -2) s.x = w + 2
+        }
+      }
+      if (!reduceMotion) animFrame = requestAnimationFrame(draw)
     }
-    draw()
 
-    const handleResize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
+    resize()
+    draw()
+    const onResize = () => {
+      resize()
+      if (reduceMotion) draw()
     }
-    window.addEventListener('resize', handleResize)
+    window.addEventListener('resize', onResize)
 
     return () => {
       cancelAnimationFrame(animFrame)
-      window.removeEventListener('resize', handleResize)
+      window.removeEventListener('resize', onResize)
     }
   }, [])
 
   return (
-    <section style={{
-      position: 'relative',
-      height: '100vh',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-      alignItems: 'center',
-      background: '#000'
-    }}>
-      <canvas ref={canvasRef} style={{
-        position: 'absolute', top: 0, left: 0,
-        width: '100%', height: '100%',
-        pointerEvents: 'none'
-      }} />
-      <div style={{ position: 'relative', textAlign: 'center', zIndex: 1 }}>
-        <p style={{
-          color: 'rgba(255,255,255,0.4)',
-          fontFamily: 'monospace',
-          fontSize: '13px',
-          letterSpacing: '4px',
-          textTransform: 'uppercase',
-          marginBottom: '20px'
-        }}>
-          Computer Science · Software · Data
-        </p>
-        <h1 style={{
-          color: '#fff',
-          fontFamily: 'Georgia, serif',
-          fontSize: 'clamp(40px, 7vw, 90px)',
-          fontWeight: 300,
-          letterSpacing: '2px',
-          margin: '0 0 16px 0',
-          lineHeight: 1.1
-        }}>
-          Karan Chugani
-        </h1>
-        <p style={{
-          color: 'rgba(255,255,255,0.5)',
-          fontFamily: 'monospace',
-          fontSize: 'clamp(13px, 1.5vw, 16px)',
-          maxWidth: '500px',
-          lineHeight: 1.7,
-          margin: '0 auto 40px'
-        }}>
-          CS student at University of Leeds. I build software,
-          simulations and tools, and ship them.
-        </p>
-        <a href="#projects" style={{
-          color: 'rgba(255,255,255,0.4)',
-          fontFamily: 'monospace',
-          fontSize: '12px',
-          letterSpacing: '3px',
-          textDecoration: 'none',
-          textTransform: 'uppercase',
-          borderBottom: '1px solid rgba(255,255,255,0.2)',
-          paddingBottom: '3px',
-          transition: 'color 0.2s'
-        }}
-          onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.9)'}
-          onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.4)'}
-        >
-          View Projects ↓
-        </a>
+    <section className="hero" id="top">
+      <canvas ref={canvasRef} aria-hidden="true" />
+      <div className="container">
+        <div className="hero-content">
+          <a href={GALAXY_BLOG_URL} target="_blank" rel="noreferrer" className="chip reveal">
+            <span className="chip-badge">New</span>
+            From two stars to a million: building the Milky Way
+            <span className="arrow">→</span>
+          </a>
+          <h1 className="reveal" style={{ animationDelay: '0.08s' }}>
+            Karan Chugani
+            <span>builds things that move.</span>
+          </h1>
+          <p className="hero-sub reveal" style={{ animationDelay: '0.16s' }}>
+            CS student at University of Leeds. I build software,
+            simulations and tools, and ship them.
+          </p>
+          <div className="hero-actions reveal" style={{ animationDelay: '0.24s' }}>
+            <a href="#projects" className="btn btn-primary">
+              View projects <span className="arrow down">↓</span>
+            </a>
+            <a href={GALAXY_BLOG_URL} target="_blank" rel="noreferrer" className="btn btn-ghost">
+              Read the blog <span className="arrow">↗</span>
+            </a>
+          </div>
+          <div className="hero-meta reveal" style={{ animationDelay: '0.32s' }}>
+            <span>Computer Science · Software · Data</span>
+            <span><b>Leeds</b>, UK</span>
+          </div>
+        </div>
       </div>
     </section>
   )

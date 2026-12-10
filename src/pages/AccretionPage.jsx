@@ -44,6 +44,7 @@ const hud = {
   borderRadius: 6,
   padding: '10px 12px',
   lineHeight: 1.6,
+  boxSizing: 'content-box', // keep panel widths as designed under the global border-box reset
 }
 
 const button = (active) => ({

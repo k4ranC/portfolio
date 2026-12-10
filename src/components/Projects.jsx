@@ -1,140 +1,139 @@
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { GALAXY_BLOG_URL } from '../links'
 
 const projects = [
   {
     id: 'quotelet',
     title: 'Quotelet',
-    tag: 'Web App / JavaScript / Product',
+    tags: ['Web App', 'JavaScript', 'Product'],
     description: 'A free quote maker for UK tradespeople. Build a clean quote in two minutes, send it, and get a nudge to chase it. Live and in use.',
     status: 'live',
-    link: 'https://k4ranc.github.io/quotelet'
+    link: 'https://k4ranc.github.io/quotelet',
+    cta: 'Open app'
   },
   {
     id: 'accretion',
     title: 'Black Hole Accretion Simulator',
-    tag: 'Three.js / Physics / Interactive',
-    description: 'A real-time 3D simulation of particle dynamics around a black hole. Particles orbit, spiral inward, and get absorbed by the event horizon. Fully interactive — spawn and launch particles with the mouse.',
+    tags: ['Three.js', 'Physics', 'Interactive'],
+    description: 'A real-time 3D simulation of particle dynamics around a black hole. Particles orbit, spiral inward, and get absorbed by the event horizon. Fully interactive: spawn and launch particles with the mouse.',
     status: 'live',
-    path: '/projects/accretion'
+    path: '/projects/accretion',
+    cta: 'Launch simulator'
   },
   {
     id: 'exoplanet',
     title: 'Exoplanet Detection',
-    tag: 'Python / NASA Data / Data Analysis',
+    tags: ['Python', 'NASA Data', 'Data Analysis'],
     description: 'Finds the orbital period of Kepler-22b from raw telescope data using the transit method, and checks the result against the published value.',
     status: 'live',
-    link: 'https://github.com/k4ranC/exoplanet-detection'
+    link: 'https://github.com/k4ranC/exoplanet-detection',
+    cta: 'View code'
   },
   {
     id: 'nbody',
     title: 'N-Body Gravity Simulator',
-    tag: 'Python / Algorithms / Simulation',
-    description: 'A real-time gravity simulator using a Barnes-Hut quadtree for O(n log n) force calculation and leapfrog integration.',
+    tags: ['Python', 'Algorithms', 'Simulation'],
+    description: 'A real-time gravity simulator using a Barnes-Hut quadtree for O(n log n) force calculation and leapfrog integration. The Python reference behind the galaxy blog.',
     status: 'live',
-    link: 'https://github.com/k4ranC/n-body-gravity-simulator'
+    link: 'https://github.com/k4ranC/n-body-gravity-simulator',
+    cta: 'View code'
   },
   {
     id: 'gravitational-waves',
     title: 'Gravitational Wave Analyser',
-    tag: 'Python / LIGO Data / Signal Processing',
+    tags: ['Python', 'LIGO Data', 'Signal Processing'],
     description: 'Analysing real LIGO data to identify gravitational wave signals from black hole and neutron star mergers.',
     status: 'coming'
   }
 ]
 
-export default function Projects() {
-  const navigate = useNavigate()
+// Moves the card's hover glow to follow the pointer.
+const trackPointer = e => {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+}
 
+function CardBody({ proj, index }) {
+  const coming = proj.status === 'coming'
   return (
-    <section id="projects" style={{
-      background: '#000',
-      padding: '120px 40px',
-      maxWidth: '900px',
-      margin: '0 auto'
-    }}>
-      <p style={{
-        color: 'rgba(255,255,255,0.25)',
-        fontFamily: 'monospace',
-        fontSize: '11px',
-        letterSpacing: '4px',
-        textTransform: 'uppercase',
-        marginBottom: '64px'
-      }}>Projects</p>
+    <>
+      <div className="card-top">
+        <span className="card-num">{String(index + 1).padStart(2, '0')}</span>
+        <span className={`status${coming ? ' coming' : ''}`}>{coming ? 'In progress' : 'Live'}</span>
+      </div>
+      <h3>{proj.title}</h3>
+      <p>{proj.description}</p>
+      <div className="stack">
+        {proj.tags.map(t => <span key={t} className="tag">{t}</span>)}
+      </div>
+      {!coming && (
+        <span className="card-cta">
+          {proj.cta} <span className="arrow">{proj.path ? '→' : '↗'}</span>
+        </span>
+      )}
+    </>
+  )
+}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-        {projects.map((proj, i) => (
-          <div
-            key={proj.id}
-            onClick={() => {
-              if (proj.status === 'coming') return
-              if (proj.path) navigate(proj.path)
-              else if (proj.link) window.open(proj.link, '_blank')
-            }}
-            style={{
-              padding: '40px 0',
-              borderTop: '1px solid rgba(255,255,255,0.08)',
-              cursor: proj.status === 'coming' ? 'default' : 'pointer',
-              opacity: proj.status === 'coming' ? 0.4 : 1,
-              transition: 'opacity 0.2s'
-            }}
-            onMouseEnter={e => {
-              if (proj.status !== 'coming') e.currentTarget.style.opacity = '0.7'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.opacity = proj.status === 'coming' ? '0.4' : '1'
-            }}
-          >
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-start',
-              marginBottom: '16px'
-            }}>
-              <div>
-                <span style={{
-                  color: 'rgba(255,255,255,0.25)',
-                  fontFamily: 'monospace',
-                  fontSize: '11px',
-                  marginRight: '16px'
-                }}>0{i + 1}</span>
-                <span style={{
-                  color: '#fff',
-                  fontFamily: 'Georgia, serif',
-                  fontSize: 'clamp(18px, 2.5vw, 26px)',
-                  fontWeight: 300
-                }}>{proj.title}</span>
-              </div>
-              <span style={{
-                color: 'rgba(255,255,255,0.25)',
-                fontFamily: 'monospace',
-                fontSize: '11px',
-                letterSpacing: '2px',
-                textTransform: 'uppercase',
-                marginTop: '6px',
-                whiteSpace: 'nowrap',
-                marginLeft: '20px'
-              }}>
-                {proj.status === 'coming' ? 'In Progress' : proj.link ? 'Open ↗' : 'View'}
-              </span>
-            </div>
-            <p style={{
-              color: 'rgba(255,255,255,0.4)',
-              fontFamily: 'monospace',
-              fontSize: '11px',
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
-              marginBottom: '12px'
-            }}>{proj.tag}</p>
-            <p style={{
-              color: 'rgba(255,255,255,0.5)',
-              fontFamily: 'Georgia, serif',
-              fontSize: 'clamp(13px, 1.5vw, 15px)',
-              lineHeight: 1.8,
-              maxWidth: '600px',
-              fontWeight: 300
-            }}>{proj.description}</p>
+function FeaturedBlog() {
+  return (
+    <a href={GALAXY_BLOG_URL} target="_blank" rel="noreferrer" className="feature">
+      <div className="feature-body">
+        <span className="eyebrow">Featured · Interactive blog</span>
+        <h3 className="feature-title">From Two Stars to a Million: Building the Milky Way</h3>
+        <p className="feature-desc">
+          A long-form write-up with ten live simulators: from a two-body orbit to a million-star galaxy on the GPU, the four times the simulation broke, and what the last break says about dark matter.
+        </p>
+        <div className="feature-stats">
+          <div><b>10</b><span>Live sims</span></div>
+          <div><b>1M</b><span>Stars</span></div>
+          <div><b>GPU</b><span>WebGPU</span></div>
+        </div>
+        <span className="feature-cta">Read the blog <span className="arrow">↗</span></span>
+      </div>
+      <div className="feature-art" aria-hidden="true">
+        <div className="galaxy-stars" />
+        <div className="galaxy" />
+      </div>
+    </a>
+  )
+}
+
+export default function Projects() {
+  return (
+    <section id="projects" className="section">
+      <div className="container">
+        <div className="projects-head">
+          <div>
+            <span className="eyebrow">Selected work</span>
+            <h2 className="section-title">Projects &amp; <em>experiments.</em></h2>
           </div>
-        ))}
+          <p>Tools people use, simulations you can play with, and analysis of real data.</p>
+        </div>
+
+        <FeaturedBlog />
+
+        <div className="grid">
+          {projects.map((proj, i) => {
+            const body = <CardBody proj={proj} index={i} />
+            if (proj.status === 'coming') {
+              return <div key={proj.id} className="card is-coming">{body}</div>
+            }
+            if (proj.path) {
+              return (
+                <Link key={proj.id} to={proj.path} className="card" onMouseMove={trackPointer}>
+                  {body}
+                </Link>
+              )
+            }
+            return (
+              <a key={proj.id} href={proj.link} target="_blank" rel="noreferrer" className="card" onMouseMove={trackPointer}>
+                {body}
+              </a>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
