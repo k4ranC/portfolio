@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { GALAXY_BLOG_URL } from '../links'
+import { BLOG_URL } from '../links'
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -22,7 +22,7 @@ export default function Nav() {
           <a href="#about" className="hide-sm">About</a>
           <a href="#projects" className="hide-sm">Projects</a>
           <a href="#contact" className="hide-sm">Contact</a>
-          <a href={GALAXY_BLOG_URL} target="_blank" rel="noreferrer" className="nav-cta">
+          <a href={BLOG_URL} target="_blank" rel="noreferrer" className="nav-cta">
             Blog <span className="arrow">↗</span>
           </a>
         </nav>

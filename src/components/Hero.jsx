@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { GALAXY_BLOG_URL } from '../links'
+import { BLOG_URL, MILKY_WAY_POST_URL } from '../links'
 
 const STAR_TINTS = ['255,255,255', '207,233,255', '255,226,192', '220,214,255']
 
@@ -73,7 +73,7 @@ export default function Hero() {
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="container">
         <div className="hero-content">
-          <a href={GALAXY_BLOG_URL} target="_blank" rel="noreferrer" className="chip reveal">
+          <a href={MILKY_WAY_POST_URL} target="_blank" rel="noreferrer" className="chip reveal">
             <span className="chip-badge">New</span>
             From two stars to a million: building the Milky Way
             <span className="arrow">→</span>
@@ -90,7 +90,7 @@ export default function Hero() {
             <a href="#projects" className="btn btn-primary">
               View projects <span className="arrow down">↓</span>
             </a>
-            <a href={GALAXY_BLOG_URL} target="_blank" rel="noreferrer" className="btn btn-ghost">
+            <a href={BLOG_URL} target="_blank" rel="noreferrer" className="btn btn-ghost">
               Read the blog <span className="arrow">↗</span>
             </a>
           </div>
