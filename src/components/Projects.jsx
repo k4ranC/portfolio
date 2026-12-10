@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { GALAXY_BLOG_URL, GITHUB_URL } from '../links'
+import { MILKY_WAY_POST_URL, GITHUB_URL } from '../links'
 
 const projects = [
   {
@@ -39,7 +39,7 @@ const projects = [
     status: 'live',
     link: `${GITHUB_URL}/n-body-gravity-simulator`,
     cta: 'View code',
-    extra: [{ label: 'Read the blog', href: GALAXY_BLOG_URL }]
+    extra: [{ label: 'Read the blog', href: MILKY_WAY_POST_URL }]
   },
   {
     id: 'gravitational-waves',
@@ -95,7 +95,7 @@ function ProjectCard({ proj, index }) {
 
 function FeaturedBlog() {
   return (
-    <a href={GALAXY_BLOG_URL} target="_blank" rel="noreferrer" className="feature">
+    <a href={MILKY_WAY_POST_URL} target="_blank" rel="noreferrer" className="feature">
       <div className="feature-body">
         <span className="eyebrow">Featured · Interactive blog</span>
         <h3 className="feature-title">From Two Stars to a Million: Building the Milky Way</h3>
