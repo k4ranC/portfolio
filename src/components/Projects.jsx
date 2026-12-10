@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { GALAXY_BLOG_URL } from '../links'
+import { GALAXY_BLOG_URL, GITHUB_URL } from '../links'
 
 const projects = [
   {
@@ -9,16 +9,18 @@ const projects = [
     description: 'A free quote maker for UK tradespeople. Build a clean quote in two minutes, send it, and get a nudge to chase it. Live and in use.',
     status: 'live',
     link: 'https://k4ranc.github.io/quotelet',
-    cta: 'Open app'
+    cta: 'Open app',
+    extra: [{ label: 'Code', href: `${GITHUB_URL}/quotelet` }]
   },
   {
     id: 'accretion',
     title: 'Black Hole Accretion Simulator',
     tags: ['Three.js', 'Physics', 'Interactive'],
-    description: 'A real-time 3D simulation of particle dynamics around a black hole. Particles orbit, spiral inward, and get absorbed by the event horizon. Fully interactive: spawn and launch particles with the mouse.',
+    description: 'A real-time 3D simulation of particle dynamics around a black hole. Particles orbit, spiral inward, and get absorbed by the event horizon. Fully interactive: spawn and launch particles with a mouse or a finger.',
     status: 'live',
     path: '/projects/accretion',
-    cta: 'Launch simulator'
+    cta: 'Launch simulator',
+    extra: [{ label: 'Code', href: `${GITHUB_URL}/accretion-simulator` }]
   },
   {
     id: 'exoplanet',
@@ -26,7 +28,7 @@ const projects = [
     tags: ['Python', 'NASA Data', 'Data Analysis'],
     description: 'Finds the orbital period of Kepler-22b from raw telescope data using the transit method, and checks the result against the published value.',
     status: 'live',
-    link: 'https://github.com/k4ranC/exoplanet-detection',
+    link: `${GITHUB_URL}/exoplanet-detection`,
     cta: 'View code'
   },
   {
@@ -35,8 +37,9 @@ const projects = [
     tags: ['Python', 'Algorithms', 'Simulation'],
     description: 'A real-time gravity simulator using a Barnes-Hut quadtree for O(n log n) force calculation and leapfrog integration. The Python reference behind the galaxy blog.',
     status: 'live',
-    link: 'https://github.com/k4ranC/n-body-gravity-simulator',
-    cta: 'View code'
+    link: `${GITHUB_URL}/n-body-gravity-simulator`,
+    cta: 'View code',
+    extra: [{ label: 'Read the blog', href: GALAXY_BLOG_URL }]
   },
   {
     id: 'gravitational-waves',
@@ -54,25 +57,39 @@ const trackPointer = e => {
   e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
 }
 
-function CardBody({ proj, index }) {
+// The title carries the card's main link, stretched over the whole card (see .card-link in index.css),
+// so the card stays one big target while secondary links like Code can sit inside it.
+function MainLink({ proj, children }) {
+  if (proj.path) return <Link to={proj.path} className="card-link">{children}</Link>
+  return <a href={proj.link} target="_blank" rel="noreferrer" className="card-link">{children}</a>
+}
+
+function ProjectCard({ proj, index }) {
   const coming = proj.status === 'coming'
   return (
-    <>
+    <article className={`card${coming ? ' is-coming' : ''}`} onMouseMove={coming ? undefined : trackPointer}>
       <div className="card-top">
         <span className="card-num">{String(index + 1).padStart(2, '0')}</span>
         <span className={`status${coming ? ' coming' : ''}`}>{coming ? 'In progress' : 'Live'}</span>
       </div>
-      <h3>{proj.title}</h3>
+      <h3>{coming ? proj.title : <MainLink proj={proj}>{proj.title}</MainLink>}</h3>
       <p>{proj.description}</p>
       <div className="stack">
         {proj.tags.map(t => <span key={t} className="tag">{t}</span>)}
       </div>
       {!coming && (
-        <span className="card-cta">
-          {proj.cta} <span className="arrow">{proj.path ? '→' : '↗'}</span>
-        </span>
+        <div className="card-actions">
+          <span className="card-cta" aria-hidden="true">
+            {proj.cta} <span className="arrow">{proj.path ? '→' : '↗'}</span>
+          </span>
+          {proj.extra?.map(x => (
+            <a key={x.label} href={x.href} target="_blank" rel="noreferrer" className="card-extra">
+              {x.label} <span className="arrow">↗</span>
+            </a>
+          ))}
+        </div>
       )}
-    </>
+    </article>
   )
 }
 
@@ -115,24 +132,7 @@ export default function Projects() {
         <FeaturedBlog />
 
         <div className="grid">
-          {projects.map((proj, i) => {
-            const body = <CardBody proj={proj} index={i} />
-            if (proj.status === 'coming') {
-              return <div key={proj.id} className="card is-coming">{body}</div>
-            }
-            if (proj.path) {
-              return (
-                <Link key={proj.id} to={proj.path} className="card" onMouseMove={trackPointer}>
-                  {body}
-                </Link>
-              )
-            }
-            return (
-              <a key={proj.id} href={proj.link} target="_blank" rel="noreferrer" className="card" onMouseMove={trackPointer}>
-                {body}
-              </a>
-            )
-          })}
+          {projects.map((proj, i) => <ProjectCard key={proj.id} proj={proj} index={i} />)}
         </div>
       </div>
     </section>
