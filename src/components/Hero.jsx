@@ -1,3 +1,4 @@
+import { GALAXY_BLOG_URL } from '../links'
 import { useEffect, useRef } from 'react'
 
 export default function Hero() {
@@ -93,22 +94,40 @@ export default function Hero() {
           CS student at University of Leeds. I build software,
           simulations and tools, and ship them.
         </p>
-        <a href="#projects" style={{
-          color: 'rgba(255,255,255,0.4)',
-          fontFamily: 'monospace',
-          fontSize: '12px',
-          letterSpacing: '3px',
-          textDecoration: 'none',
-          textTransform: 'uppercase',
-          borderBottom: '1px solid rgba(255,255,255,0.2)',
-          paddingBottom: '3px',
-          transition: 'color 0.2s'
-        }}
-          onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.9)'}
-          onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.4)'}
-        >
-          View Projects ↓
-        </a>
+        <div style={{ display: 'flex', gap: '32px', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <a href="#projects" style={{
+            color: 'rgba(255,255,255,0.4)',
+            fontFamily: 'monospace',
+            fontSize: '12px',
+            letterSpacing: '3px',
+            textDecoration: 'none',
+            textTransform: 'uppercase',
+            borderBottom: '1px solid rgba(255,255,255,0.2)',
+            paddingBottom: '3px',
+            transition: 'color 0.2s'
+          }}
+            onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.9)'}
+            onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.4)'}
+          >
+            View Projects ↓
+          </a>
+          <a href={GALAXY_BLOG_URL} target="_blank" rel="noreferrer" style={{
+            color: 'rgba(255,255,255,0.4)',
+            fontFamily: 'monospace',
+            fontSize: '12px',
+            letterSpacing: '3px',
+            textDecoration: 'none',
+            textTransform: 'uppercase',
+            borderBottom: '1px solid rgba(255,255,255,0.2)',
+            paddingBottom: '3px',
+            transition: 'color 0.2s'
+          }}
+            onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.9)'}
+            onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.4)'}
+          >
+            Read the Blog ↗
+          </a>
+        </div>
       </div>
     </section>
   )

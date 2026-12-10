@@ -1,6 +1,17 @@
 import { useNavigate } from 'react-router-dom'
+import { GALAXY_BLOG_URL } from '../links'
+
 
 const projects = [
+  {
+    id: 'galaxy',
+    title: 'From Two Stars to a Million: Building the Milky Way',
+    tag: 'Interactive Blog / WebGPU / Physics',
+    description: 'A long-form write-up with ten live simulators: from a two-body orbit to a million-star galaxy on the GPU, the four times the simulation broke, and what the last break says about dark matter.',
+    status: 'live',
+    link: GALAXY_BLOG_URL,
+    cta: 'Read the blog ↗'
+  },
   {
     id: 'quotelet',
     title: 'Quotelet',
@@ -29,7 +40,7 @@ const projects = [
     id: 'nbody',
     title: 'N-Body Gravity Simulator',
     tag: 'Python / Algorithms / Simulation',
-    description: 'A real-time gravity simulator using a Barnes-Hut quadtree for O(n log n) force calculation and leapfrog integration.',
+    description: 'A real-time gravity simulator using a Barnes-Hut quadtree for O(n log n) force calculation and leapfrog integration. The Python reference behind the galaxy blog.',
     status: 'live',
     link: 'https://github.com/k4ranC/n-body-gravity-simulator'
   },
@@ -114,7 +125,7 @@ export default function Projects() {
                 whiteSpace: 'nowrap',
                 marginLeft: '20px'
               }}>
-                {proj.status === 'coming' ? 'In Progress' : proj.link ? 'Open ↗' : 'View'}
+                {proj.status === 'coming' ? 'In Progress' : proj.cta ?? (proj.link ? 'Open ↗' : 'View')}
               </span>
             </div>
             <p style={{
