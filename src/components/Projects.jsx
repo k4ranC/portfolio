@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { MILKY_WAY_POST_URL, GITHUB_URL } from '../links'
+import { BLOG_URL, BLOG_POSTS, KINDLING_URL, MILKY_WAY_POST_URL, GITHUB_URL } from '../links'
 
 const projects = [
   {
@@ -93,27 +93,68 @@ function ProjectCard({ proj, index }) {
   )
 }
 
-function FeaturedBlog() {
+function FeaturedGame() {
   return (
-    <a href={MILKY_WAY_POST_URL} target="_blank" rel="noreferrer" className="feature">
+    <a href={KINDLING_URL} target="_blank" rel="noreferrer" className="feature feature-game">
+      <div className="feature-art game-art" aria-hidden="true">
+        <img src="/projects/kindling.webp" alt="" width="1100" height="825" loading="lazy" />
+        <div className="embers" />
+      </div>
       <div className="feature-body">
-        <span className="eyebrow">Featured · Interactive blog</span>
-        <h3 className="feature-title">From Two Stars to a Million: Building the Milky Way</h3>
+        <span className="eyebrow">New · Browser game</span>
+        <h3 className="feature-title">Kindling</h3>
+        <p className="feature-tagline">A small fire in a large dark.</p>
         <p className="feature-desc">
-          A long-form write-up with ten live simulators: from a two-body orbit to a million-star galaxy on the GPU, the four times the simulation broke, and what the last break says about dark matter.
+          An original fantasy action RPG that runs in the browser. Wake with empty hands, craft your first axe, build a camp, take jobs in town, clear sealed ruins, and relight three beacons before facing the Unlit King. Fast, dodge-heavy combat with a sword, bow or staff.
         </p>
         <div className="feature-stats">
-          <div><b>10</b><span>Live sims</span></div>
-          <div><b>1M</b><span>Stars</span></div>
-          <div><b>GPU</b><span>WebGPU</span></div>
+          <div><b>6</b><span>Regions</span></div>
+          <div><b>12</b><span>Townsfolk</span></div>
+          <div><b>4</b><span>Acts</span></div>
         </div>
-        <span className="feature-cta">Read the blog <span className="arrow">↗</span></span>
+        <div className="stack">
+          {['three.js', 'JavaScript', 'Game design', 'Procedural audio'].map(t => <span key={t} className="tag">{t}</span>)}
+        </div>
+        <span className="feature-cta">
+          Play in your browser <span className="arrow">↗</span>
+          <span className="feature-note">Desktop · keyboard and mouse</span>
+        </span>
+      </div>
+    </a>
+  )
+}
+
+// The blog is a series now, so the feature lists its posts. The heading carries the main link,
+// stretched over the card like the project cards, so the post links can sit inside it.
+function FeaturedBlog() {
+  return (
+    <article className="feature feature-blog">
+      <div className="feature-body">
+        <span className="eyebrow">Emergent · Interactive blog</span>
+        <h3 className="feature-title">
+          <a href={BLOG_URL} target="_blank" rel="noreferrer" className="card-link">Simple rules, surprising results.</a>
+        </h3>
+        <p className="feature-desc">
+          A weekly blog where every post is something you can play with: galaxies, game theory and life, built from scratch and explained in plain words.
+        </p>
+        <ul className="post-list">
+          {BLOG_POSTS.map((p, i) => (
+            <li key={p.href}>
+              <a href={p.href} target="_blank" rel="noreferrer">
+                <span className="post-num">{String(BLOG_POSTS.length - i).padStart(2, '0')}</span>
+                <span className="post-text"><b>{p.title}</b><small>{p.blurb}</small></span>
+                <span className="arrow">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <span className="feature-cta" aria-hidden="true">Read the blog <span className="arrow">↗</span></span>
       </div>
       <div className="feature-art" aria-hidden="true">
         <div className="galaxy-stars" />
         <div className="galaxy" />
       </div>
-    </a>
+    </article>
   )
 }
 
@@ -126,9 +167,10 @@ export default function Projects() {
             <span className="eyebrow">Selected work</span>
             <h2 className="section-title">Projects &amp; <em>experiments.</em></h2>
           </div>
-          <p>Tools people use, simulations you can play with, and analysis of real data.</p>
+          <p>A game you can play, tools people use, simulations to poke at, and analysis of real data.</p>
         </div>
 
+        <FeaturedGame />
         <FeaturedBlog />
 
         <div className="grid">
