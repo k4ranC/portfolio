@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { BLOG_URL, MILKY_WAY_POST_URL } from '../links'
+import { BLOG_URL, KINDLING_URL } from '../links'
 
 const STAR_TINTS = ['255,255,255', '207,233,255', '255,226,192', '220,214,255']
 
@@ -73,9 +73,9 @@ export default function Hero() {
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="container">
         <div className="hero-content">
-          <a href={MILKY_WAY_POST_URL} target="_blank" rel="noreferrer" className="chip reveal">
+          <a href={KINDLING_URL} target="_blank" rel="noreferrer" className="chip reveal">
             <span className="chip-badge">New</span>
-            From two stars to a million: building the Milky Way
+            Kindling: a fantasy action RPG you can play in the browser
             <span className="arrow">→</span>
           </a>
           <h1 className="reveal" style={{ animationDelay: '0.08s' }}>
@@ -84,7 +84,7 @@ export default function Hero() {
           </h1>
           <p className="hero-sub reveal" style={{ animationDelay: '0.16s' }}>
             CS student at University of Leeds. I build software,
-            simulations and tools, and ship them.
+            simulations, tools and games, and ship them.
           </p>
           <div className="hero-actions reveal" style={{ animationDelay: '0.24s' }}>
             <a href="#projects" className="btn btn-primary">
@@ -95,7 +95,7 @@ export default function Hero() {
             </a>
           </div>
           <div className="hero-meta reveal" style={{ animationDelay: '0.32s' }}>
-            <span>Computer Science · Software · Data</span>
+            <span>Software · Simulations · Games</span>
             <span><b>Leeds</b>, UK</span>
           </div>
         </div>

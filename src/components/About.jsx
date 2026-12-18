@@ -1,4 +1,4 @@
-const STACK = ['Python', 'JavaScript', 'React', 'three.js', 'WebGPU', 'NumPy', 'Astro', 'Vite']
+const STACK = ['Python', 'JavaScript', 'React', 'three.js', 'WebGPU', 'NumPy', 'Astro', 'Vite', 'Game dev']
 
 export default function About() {
   return (
@@ -10,10 +10,10 @@ export default function About() {
         </div>
         <div>
           <p className="about-lead">
-            I'm a third-year Computer Science student at the University of Leeds who likes building things end to end: software people can use, simulations, and analysis of real data.
+            I'm a third-year Computer Science student at the University of Leeds who likes building things end to end: software people can use, simulations, games, and analysis of real data.
           </p>
           <p className="about-body">
-            I work across web apps, Python and scientific computing, from a free tool for tradespeople to a black hole simulator. Currently applying to Masters programmes in computer science.
+            I work across web apps, Python and scientific computing, from a free tool for tradespeople to a black hole simulator and a full action RPG. I also write Emergent, a weekly interactive blog about simple rules that add up to surprising behaviour. Currently applying to Masters programmes in computer science.
           </p>
           <div className="stack">
             {STACK.map(s => <span key={s} className="tag">{s}</span>)}
