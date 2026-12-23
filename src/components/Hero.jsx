@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { BLOG_URL, KINDLING_URL } from '../links'
+import { BLOG_URL } from '../links'
 
 const STAR_TINTS = ['255,255,255', '207,233,255', '255,226,192', '220,214,255']
 
@@ -73,9 +73,9 @@ export default function Hero() {
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="container">
         <div className="hero-content">
-          <a href={KINDLING_URL} target="_blank" rel="noreferrer" className="chip reveal">
+          <a href="#projects" className="chip reveal">
             <span className="chip-badge">New</span>
-            Kindling: a fantasy action RPG you can play in the browser
+            Lanternfall and Kindling: two RPGs you can play in the browser
             <span className="arrow">→</span>
           </a>
           <h1 className="reveal" style={{ animationDelay: '0.08s' }}>

@@ -9,5 +9,7 @@ export const BLOG_POSTS = [
 ]
 // Kindling, the browser action RPG (its own private repo and Vercel project).
 export const KINDLING_URL = 'https://kindling-ecru-tau.vercel.app/'
+// Lanternfall, the 2D pixel-art action RPG (its own private repo and Vercel project).
+export const LANTERNFALL_URL = 'https://lanternfall-mocha.vercel.app/'
 export const GITHUB_URL = 'https://github.com/k4ranC'
 export const EMAIL = 'karanchugani2005@icloud.com'
