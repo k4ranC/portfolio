@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BLOG_URL, BLOG_POSTS, KINDLING_URL, LANTERNFALL_URL, MILKY_WAY_POST_URL, GITHUB_URL } from '../links'
+import { BLOG_URL, BLOG_POSTS, LANTERNFALL_URL, MILKY_WAY_POST_URL, GITHUB_URL } from '../links'
 
 const projects = [
   {
@@ -93,7 +93,7 @@ function ProjectCard({ proj, index }) {
   )
 }
 
-// The two browser games. Both repos are private, so the cards link to the live games only.
+// The browser games. Both repos are private, so the cards link to the live games only.
 const games = [
   {
     id: 'lanternfall',
@@ -105,20 +105,7 @@ const games = [
     description: 'An original top-down pixel-art action RPG. Wash up with nothing, not even your name, and relight three beacons. In each act you choose whether the flame is given, bought or taken, and your choices decide which of five endings you reach. Thirteen weapon types, four fighting styles and nine multi-phase bosses, with every sprite and note of music generated in code.',
     stats: [['3', 'Acts'], ['9', 'Bosses'], ['5', 'Endings']],
     tags: ['JavaScript', 'Canvas', 'Procedural pixel art', 'Generative audio'],
-    note: 'Keyboard and mouse · gamepad · touch',
-    flip: true
-  },
-  {
-    id: 'kindling',
-    title: 'Kindling',
-    href: KINDLING_URL,
-    image: '/projects/kindling.webp',
-    eyebrow: 'Browser game · 3D',
-    tagline: 'A small fire in a large dark.',
-    description: 'An original fantasy action RPG that runs in the browser. Wake with empty hands, craft your first axe, build a camp, take jobs in town, clear sealed ruins, and relight three beacons before facing the Unlit King. Fast, dodge-heavy combat with a sword, bow or staff.',
-    stats: [['6', 'Regions'], ['12', 'Townsfolk'], ['4', 'Acts']],
-    tags: ['three.js', 'JavaScript', 'Game design', 'Procedural audio'],
-    note: 'Desktop · keyboard and mouse'
+    note: 'Keyboard and mouse · gamepad · touch'
   }
 ]
 
