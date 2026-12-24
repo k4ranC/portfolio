@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BLOG_URL, BLOG_POSTS, KINDLING_URL, MILKY_WAY_POST_URL, GITHUB_URL } from '../links'
+import { BLOG_URL, BLOG_POSTS, LANTERNFALL_URL, MILKY_WAY_POST_URL, GITHUB_URL } from '../links'
 
 const projects = [
   {
@@ -93,31 +93,43 @@ function ProjectCard({ proj, index }) {
   )
 }
 
-function FeaturedGame() {
+// The browser games. Both repos are private, so the cards link to the live games only.
+const games = [
+  {
+    id: 'lanternfall',
+    title: 'Lanternfall',
+    href: LANTERNFALL_URL,
+    image: '/projects/lanternfall.webp',
+    eyebrow: 'New · Browser game',
+    tagline: 'Twelve winters ago, the Great Lantern went dark.',
+    description: 'An original top-down pixel-art action RPG. Wash up with nothing, not even your name, and relight three beacons. In each act you choose whether the flame is given, bought or taken, and your choices decide which of five endings you reach. Thirteen weapon types, four fighting styles and nine multi-phase bosses, with every sprite and note of music generated in code.',
+    stats: [['3', 'Acts'], ['9', 'Bosses'], ['5', 'Endings']],
+    tags: ['JavaScript', 'Canvas', 'Procedural pixel art', 'Generative audio'],
+    note: 'Keyboard and mouse · gamepad · touch'
+  }
+]
+
+function FeaturedGame({ game }) {
   return (
-    <a href={KINDLING_URL} target="_blank" rel="noreferrer" className="feature feature-game">
+    <a href={game.href} target="_blank" rel="noreferrer" className={`feature feature-game feature-${game.id}${game.flip ? ' flip' : ''}`}>
       <div className="feature-art game-art" aria-hidden="true">
-        <img src="/projects/kindling.webp" alt="" width="1100" height="825" loading="lazy" />
+        <img src={game.image} alt="" width="1100" height="825" loading="lazy" />
         <div className="embers" />
       </div>
       <div className="feature-body">
-        <span className="eyebrow">New · Browser game</span>
-        <h3 className="feature-title">Kindling</h3>
-        <p className="feature-tagline">A small fire in a large dark.</p>
-        <p className="feature-desc">
-          An original fantasy action RPG that runs in the browser. Wake with empty hands, craft your first axe, build a camp, take jobs in town, clear sealed ruins, and relight three beacons before facing the Unlit King. Fast, dodge-heavy combat with a sword, bow or staff.
-        </p>
+        <span className="eyebrow">{game.eyebrow}</span>
+        <h3 className="feature-title">{game.title}</h3>
+        <p className="feature-tagline">{game.tagline}</p>
+        <p className="feature-desc">{game.description}</p>
         <div className="feature-stats">
-          <div><b>6</b><span>Regions</span></div>
-          <div><b>12</b><span>Townsfolk</span></div>
-          <div><b>4</b><span>Acts</span></div>
+          {game.stats.map(([n, label]) => <div key={label}><b>{n}</b><span>{label}</span></div>)}
         </div>
         <div className="stack">
-          {['three.js', 'JavaScript', 'Game design', 'Procedural audio'].map(t => <span key={t} className="tag">{t}</span>)}
+          {game.tags.map(t => <span key={t} className="tag">{t}</span>)}
         </div>
         <span className="feature-cta">
           Play in your browser <span className="arrow">↗</span>
-          <span className="feature-note">Desktop · keyboard and mouse</span>
+          <span className="feature-note">{game.note}</span>
         </span>
       </div>
     </a>
@@ -167,10 +179,10 @@ export default function Projects() {
             <span className="eyebrow">Selected work</span>
             <h2 className="section-title">Projects &amp; <em>experiments.</em></h2>
           </div>
-          <p>A game you can play, tools people use, simulations to poke at, and analysis of real data.</p>
+          <p>Games you can play, tools people use, simulations to poke at, and analysis of real data.</p>
         </div>
 
-        <FeaturedGame />
+        {games.map(g => <FeaturedGame key={g.id} game={g} />)}
         <FeaturedBlog />
 
         <div className="grid">
