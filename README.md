@@ -20,3 +20,7 @@ Project cards live in `src/components/Projects.jsx`, and every outside link (blo
 npm install
 npm run dev
 ```
+
+## Copyright
+
+© 2026 Karan Chugani. All rights reserved. Third-party libraries keep their own licences.
